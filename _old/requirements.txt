@@ -1,0 +1,22 @@
+# ============================================
+# FPGA Automation Project - Python Dependencies
+# ============================================
+# Install all:  pip install -r requirements.txt
+# ============================================
+
+# --- CORE (required for main GUI) ---
+pyserial        # Serial communication (DC1613A, COM ports)
+ftd2xx          # FTDI D2XX USB driver bindings
+
+# --- EXTENDED (device-specific drivers) ---
+pyusb           # Generic USB device access
+libusb          # libusb Python bindings
+pyyaml          # YAML configuration file support
+pywinauto       # Windows GUI automation
+pyftdi          # Pure-Python FTDI interface (alternative to ftd2xx)
+
+# --- OPTIONAL (analysis & exploratory tools) ---
+pyshark         # Wireshark pcap parser (requires Wireshark/tshark)
+dpkt            # Lightweight packet parsing
+scapy           # Network packet manipulation
+tkinterdnd2     # Drag-and-drop support for tkinter

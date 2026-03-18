@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProjectConfig formatVersion="1.3.0.0">
+  <Chip addr7bit="0x4B" modelnum="LTC2937" moduleIndex="0" subModuleIndex="0" siliconrev="1.0" crc="0x9FB0E99B" customerPartNumber="" customerComment="" isTestBench="False" customerReferenceDesignator="" monitorRSenseValue="0.0001">
+    <Global>
+      <Reg cmd="0x0000" hex="0x3AA8" len="2" />
+      <Reg cmd="0x0001" hex="0x2313" len="2" />
+      <Reg cmd="0x0002" hex="0x3A04" len="2" />
+      <Reg cmd="0x0003" hex="0x1001" len="2" />
+      <Reg cmd="0x0004" hex="0x2D19" len="2" />
+      <Reg cmd="0x0005" hex="0x8769" len="2" />
+      <Reg cmd="0x0006" hex="0x9B1E" len="2" />
+      <Reg cmd="0x0007" hex="0x8769" len="2" />
+      <Reg cmd="0x0008" hex="0x8769" len="2" />
+      <Reg cmd="0x0009" hex="0x8769" len="2" />
+      <Reg cmd="0x000A" hex="0xE000" len="2" />
+      <Reg cmd="0x000B" hex="0xE000" len="2" />
+      <Reg cmd="0x000C" hex="0xE000" len="2" />
+      <Reg cmd="0x000D" hex="0xE000" len="2" />
+      <Reg cmd="0x000E" hex="0xE000" len="2" />
+      <Reg cmd="0x000F" hex="0xE000" len="2" />
+      <Reg cmd="0x0010" hex="0x0000" len="2" />
+      <Reg cmd="0x0011" hex="0x0000" len="2" />
+      <Reg cmd="0x0012" hex="0x0000" len="2" />
+      <Reg cmd="0x0013" hex="0x0000" len="2" />
+      <Reg cmd="0x0014" hex="0x0000" len="2" />
+      <Reg cmd="0x0015" hex="0x0000" len="2" />
+      <Reg cmd="0x0016" hex="0x5801" len="2" />
+      <Reg cmd="0x0017" hex="0x5801" len="2" />
+      <Reg cmd="0x0018" hex="0xA801" len="2" />
+      <Reg cmd="0x0019" hex="0x0802" len="2" />
+      <Reg cmd="0x001A" hex="0x5803" len="2" />
+      <Reg cmd="0x001B" hex="0x5804" len="2" />
+      <Reg cmd="0x001C" hex="0xA804" len="2" />
+      <Reg cmd="0x001D" hex="0xA804" len="2" />
+      <Reg cmd="0x001E" hex="0x5804" len="2" />
+      <Reg cmd="0x001F" hex="0x5803" len="2" />
+      <Reg cmd="0x0020" hex="0xA802" len="2" />
+      <Reg cmd="0x0021" hex="0xA801" len="2" />
+      <Reg cmd="0x0022" hex="0xB03D" len="2" />
+      <Reg cmd="0x0023" hex="0x0457" len="2" />
+    </Global>
+    <Page name="U0:CH1" num="0" customerComment="" />
+    <Page name="U0:CH2" num="1" customerComment="" />
+    <Page name="U0:CH3" num="2" customerComment="" />
+    <Page name="U0:CH4" num="3" customerComment="" />
+    <Page name="U0:CH5" num="4" customerComment="" />
+    <Page name="U0:CH6" num="5" customerComment="" />
+  </Chip>
+</ProjectConfig>

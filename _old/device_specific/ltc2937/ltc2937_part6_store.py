@@ -1,0 +1,129 @@
+"""
+Test STORE using the exact Part6 sequence: 0x2E then 0x2C
+Part6 only had these 2 commands and user said store worked.
+"""
+import serial
+import time
+
+PORT = "COM4"
+BAUD = 460800
+
+def dc1613_cmd(ser, cmd):
+    """Send command to DC1613A and get response"""
+    ser.reset_input_buffer()
+    ser.write(cmd.encode())
+    time.sleep(0.05)
+    return ser.read(ser.in_waiting).decode(errors='replace')
+
+def read_word(ser, reg):
+    """Read 16-bit word from LTC2937"""
+    # Set read address for 0x49: write_addr=0x92, read_addr=0x93
+    dc1613_cmd(ser, 'w92Z')  # write addr
+    # Send register
+    cmd = f'sS92S{reg:02X}Z'
+    dc1613_cmd(ser, cmd)
+    # Read
+    dc1613_cmd(ser, 'r93Z')
+    resp = dc1613_cmd(ser, 'sS93nNpZ')
+    # Parse response - look for 2 bytes
+    bytes_read = []
+    for c in resp:
+        if c in '0123456789ABCDEFabcdef' and len(bytes_read) < 4:
+            bytes_read.append(c)
+    if len(bytes_read) >= 4:
+        lsb = int(bytes_read[0] + bytes_read[1], 16)
+        msb = int(bytes_read[2] + bytes_read[3], 16)
+        return (msb << 8) | lsb
+    return None
+
+def write_word(ser, reg, value):
+    """Write 16-bit word to LTC2937"""
+    lsb = value & 0xFF
+    msb = (value >> 8) & 0xFF
+    dc1613_cmd(ser, 'w92Z')
+    cmd = f'sS92S{reg:02X}S{lsb:02X}S{msb:02X}pZ'
+    return dc1613_cmd(ser, cmd)
+
+def send_cmd_no_data(ser, reg):
+    """Send command register with no data (like Part6)"""
+    dc1613_cmd(ser, 'w92Z')
+    cmd = f'sS92S{reg:02X}pZ'
+    print(f"  Sending: {cmd}")
+    resp = dc1613_cmd(ser, cmd)
+    return resp
+
+ser = serial.Serial(PORT, BAUD, timeout=0.5)
+time.sleep(0.1)
+
+# Initialize
+print("Initializing DC1613A...")
+dc1613_cmd(ser, 'MI')
+time.sleep(0.2)
+dc1613_cmd(ser, 'MI')
+time.sleep(0.2)
+
+# Set I2C speed (400kHz)
+dc1613_cmd(ser, 'X6')
+time.sleep(0.1)
+
+# Set write address
+dc1613_cmd(ser, 'w92Z')
+
+print("\n=== BEFORE STORE ===")
+v1_thr = read_word(ser, 0x10)
+print(f"V1_THR (0x10) = 0x{v1_thr:04X}" if v1_thr else "V1_THR read failed")
+
+status = read_word(ser, 0x1F)
+if status:
+    print(f"STATUS (0x1F) = 0x{status:04X}")
+    print(f"  EEBUSY = {(status >> 10) & 1}")
+    print(f"  ALERTB = {(status >> 11) & 1}")
+
+# If ON config is not loaded, program it first
+ON_V1_THR = 0x9B1E
+OFF_V1_THR = 0x4B19
+
+if v1_thr != ON_V1_THR:
+    print(f"\n*** V1_THR is not ON config (0x{ON_V1_THR:04X}), programming it now...")
+    write_word(ser, 0x10, ON_V1_THR)
+    time.sleep(0.05)
+    v1_thr = read_word(ser, 0x10)
+    print(f"After programming: V1_THR = 0x{v1_thr:04X}" if v1_thr else "Read failed")
+
+print("\n=== EXECUTING PART6 STORE SEQUENCE ===")
+print("Step 1: Send 0x2E (no data)")
+resp = send_cmd_no_data(ser, 0x2E)
+print(f"  Response: {repr(resp)}")
+
+# Wait like Part6 showed (there was ~159k bytes between commands)
+time.sleep(2.0)
+
+print("\nStep 2: Send 0x2C (no data)")
+resp = send_cmd_no_data(ser, 0x2C)
+print(f"  Response: {repr(resp)}")
+
+# Wait for EEPROM operation
+print("\nWaiting for EEPROM operation...")
+time.sleep(3.0)
+
+print("\n=== AFTER STORE ===")
+v1_thr = read_word(ser, 0x10)
+print(f"V1_THR (0x10) = 0x{v1_thr:04X}" if v1_thr else "V1_THR read failed")
+
+status = read_word(ser, 0x1F)
+if status:
+    print(f"STATUS (0x1F) = 0x{status:04X}")
+    print(f"  EEBUSY = {(status >> 10) & 1}")
+
+print("\n" + "="*50)
+if v1_thr == ON_V1_THR:
+    print("V1_THR still has ON config value - GOOD!")
+    print("Now power cycle and check if V1_THR persists.")
+elif v1_thr == OFF_V1_THR:
+    print("V1_THR restored to OFF config value!")
+    print("This means 0x2E/0x2C are RESTORE commands, not STORE!")
+else:
+    print(f"V1_THR has unexpected value: 0x{v1_thr:04X}")
+
+ser.close()
+print("\nDone. Please power cycle and verify.")

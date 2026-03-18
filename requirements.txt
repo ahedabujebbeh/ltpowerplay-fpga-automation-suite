@@ -1,0 +1,11 @@
+# ================================================
+# LTpowerPlay Automation Suite - Dependencies
+# ================================================
+# Install:  pip install -r requirements.txt
+# ================================================
+
+# FTDI D2XX USB driver bindings (DC1613A communication)
+ftd2xx
+
+# Serial port communication
+pyserial

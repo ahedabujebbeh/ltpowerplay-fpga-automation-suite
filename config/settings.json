@@ -1,0 +1,33 @@
+{
+    "ltpowerplay": {
+        "install_paths": [
+            "C:\\Program Files (x86)\\Linear Technology\\LTpowerPlay",
+            "C:\\Program Files\\Linear Technology\\LTpowerPlay",
+            "C:\\Program Files (x86)\\Analog Devices\\LTpowerPlay",
+            "C:\\Program Files\\Analog Devices\\LTpowerPlay"
+        ],
+        "executable": "LTpowerPlay.Shell.exe",
+        "download_url": "https://www.analog.com/en/resources/evaluation-hardware-and-software/software/ltpowerplay.html"
+    },
+    "ftdi": {
+        "driver_download_url": "https://ftdichip.com/drivers/d2xx-drivers/",
+        "required_dll": "ftd2xx.dll"
+    },
+    "dc1613a": {
+        "vid": "0x0403",
+        "pid": "0x6011",
+        "description": "Linear Technology DC1613A"
+    },
+    "logging": {
+        "level": "INFO",
+        "file": "logs/ltpowerplay_automation.log",
+        "max_size_mb": 10,
+        "backup_count": 5
+    },
+    "programming": {
+        "default_timeout_seconds": 60,
+        "retry_count": 3,
+        "verify_after_program": true
+    },
+    "projects_folder": "projects"
+}

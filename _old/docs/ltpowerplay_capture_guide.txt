@@ -1,0 +1,37 @@
+LTPowerPlay USB Capture Guide
+==============================
+
+Follow these steps to capture LTPowerPlay's USB communication:
+
+1. CLOSE LTPowerPlay if it's running
+
+2. START WIRESHARK:
+   - Open Wireshark
+   - Select "USBPcap1" (or similar USB capture interface)
+   - Click "Start" to begin capturing
+
+3. PERFORM PROGRAMMING SEQUENCE IN LTPowerPlay:
+   a. Open LTPowerPlay
+   b. Open project: C:\ITXR_Validation\POWER_SUPPLIES\ITXR_LTC3888_0x55_settings_Feb26.proj
+   c. Click "Connect" icon
+   d. Click "Write to Device" icon (first time)
+   e. Click "Write to Device" icon (second time)
+   f. Click "Store to EEPROM" icon
+   g. Wait for "Success" message
+   h. Close LTPowerPlay
+
+4. STOP WIRESHARK:
+   - Stop the capture
+   - Save as: C:\fpga_automation\ltpowerplay_capture.pcapng
+
+5. RUN ANALYSIS:
+   - Come back here and tell me the capture is ready
+   - I'll analyze it and implement the protocol
+
+WHAT WE'RE LOOKING FOR:
+- USB Vendor ID and Product ID of the device
+- Command format for reading/writing registers
+- EEPROM store command sequence
+- Any unlock or password sequences
+
+This is the same process we used to discover the SiC450's 0x6D password!
